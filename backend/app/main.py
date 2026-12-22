@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.config import (
     CORS_ORIGINS,
+    ENABLE_DOCS,
     FLAT_SHIPPING_FEE_VND,
     FREE_SHIPPING_THRESHOLD_VND,
     VIETQR_ACCOUNT_NAME,
@@ -169,6 +170,9 @@ app = FastAPI(
     title="UVIAS VietNam API",
     version="1.0.0",
     lifespan=lifespan,
+    docs_url="/docs" if ENABLE_DOCS else None,
+    redoc_url="/redoc" if ENABLE_DOCS else None,
+    openapi_url="/openapi.json" if ENABLE_DOCS else None,
 )
 
 app.add_middleware(

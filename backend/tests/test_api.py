@@ -29,6 +29,12 @@ def test_health(client):
     assert r.json()["brand"] == "UVIAS VietNam"
 
 
+def test_docs_disabled_by_default(client):
+    assert client.get("/docs").status_code == 404
+    assert client.get("/redoc").status_code == 404
+    assert client.get("/openapi.json").status_code == 404
+
+
 def test_list_and_filter_products(client):
     r = client.get("/api/v1/products")
     assert r.status_code == 200

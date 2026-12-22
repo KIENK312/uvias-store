@@ -33,3 +33,5 @@ FLAT_SHIPPING_FEE_VND: int = 30_000
 VIETQR_BANK_ID: str = os.getenv("VIETQR_BANK_ID", "MB")
 VIETQR_ACCOUNT_NO: str = os.getenv("VIETQR_ACCOUNT_NO", "0909888777")
 VIETQR_ACCOUNT_NAME: str = os.getenv("VIETQR_ACCOUNT_NAME", "UVIAS VIETNAM STUDIO")
+
+ENABLE_DOCS: bool = os.getenv("ENABLE_DOCS", "false").lower() in ("1", "true", "yes")
