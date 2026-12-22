@@ -3,7 +3,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./uvias_store.db")
+_default_db_url = (
+    "sqlite:////tmp/uvias_store.db"
+    if os.getenv("VERCEL")
+    else "sqlite:///./uvias_store.db"
+)
+DATABASE_URL: str = os.getenv("DATABASE_URL", _default_db_url)
 JWT_SECRET_KEY: str = os.getenv(
     "JWT_SECRET_KEY", "uvias-local-dev-secret-change-me-in-production-32bytes"
 )
@@ -13,7 +18,8 @@ JWT_EXPIRE_HOURS: int = int(os.getenv("JWT_EXPIRE_HOURS", "24"))
 CORS_ORIGINS: list[str] = [
     origin.strip()
     for origin in os.getenv(
-        "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,https://uvias-store.vercel.app",
     ).split(",")
     if origin.strip()
 ]
